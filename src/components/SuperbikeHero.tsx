@@ -1049,7 +1049,7 @@ export default function SuperbikeHero() {
       {/* Layer 4: Header & Navigation */}
       <header
         data-hero-gsap="nav"
-        className="absolute top-0 left-0 w-full pointer-events-none z-[4] flex items-center justify-center px-4 md:px-8 py-4"
+        className="absolute top-0 left-0 w-full pointer-events-none z-[4] flex items-center justify-start md:justify-center px-4 md:px-8 py-4"
         style={{
           height: activeTier === "wide" ? `calc(72 * var(--u))` : "56px",
         }}

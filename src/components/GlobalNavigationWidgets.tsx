@@ -2,40 +2,43 @@
 
 import React, { useState, useEffect } from "react";
 import Link from "next/link";
-import { MessageSquare } from "lucide-react";
+import { MessageSquare, Menu, X } from "lucide-react";
+
+const NAV_LINKS = [
+  { href: "#lineup", label: "Lineup" },
+  { href: "/compare", label: "Compare" },
+  { href: "/finance", label: "Finance" },
+  { href: "/showroom", label: "Showroom" },
+];
 
 export function FloatingNavbar() {
   const [scrolled, setScrolled] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
 
   useEffect(() => {
     const handleScroll = () => {
       setScrolled(window.scrollY > 80);
     };
-    window.addEventListener("scroll", handleScroll);
+    window.addEventListener("scroll", handleScroll, { passive: true });
     return () => window.removeEventListener("scroll", handleScroll);
   }, []);
 
   return (
     <nav
-      className={`fixed top-4 left-1/2 -translate-x-1/2 z-50 transition-all duration-300 pointer-events-auto ${
+      aria-label="Primary navigation"
+      className={`fixed top-3 right-3 md:right-auto md:top-4 md:left-1/2 md:-translate-x-1/2 z-50 transition-all duration-300 pointer-events-auto ${
         scrolled
-          ? "py-2 px-5 bg-white/90 backdrop-blur-xl border border-[#1A3D64]/20 shadow-2xl scale-95 rounded-full"
-          : "py-2.5 px-6 bg-white/70 backdrop-blur-md border border-[#1A3D64]/15 shadow-lg rounded-full"
-      }`}
+          ? "bg-white/95 backdrop-blur-xl border border-[#1A3D64]/20 shadow-2xl md:scale-95"
+          : "bg-white/85 backdrop-blur-md border border-[#1A3D64]/15 shadow-lg"
+      } rounded-full px-3 py-1.5 md:px-6 md:py-2.5`}
     >
-      <div className="flex items-center gap-6 text-xs font-bold text-[#0C2B4E]">
-        <Link href="#lineup" className="hover:text-[#1D546C] transition">
-          Lineup
-        </Link>
-        <Link href="/compare" className="hover:text-[#1D546C] transition">
-          Compare
-        </Link>
-        <Link href="/finance" className="hover:text-[#1D546C] transition">
-          Finance
-        </Link>
-        <Link href="/showroom" className="hover:text-[#1D546C] transition">
-          Showroom
-        </Link>
+      {/* Desktop Links */}
+      <div className="hidden md:flex items-center gap-6 text-xs font-bold text-[#0C2B4E] whitespace-nowrap">
+        {NAV_LINKS.map((item) => (
+          <Link key={item.href} href={item.href} className="hover:text-[#1D546C] transition">
+            {item.label}
+          </Link>
+        ))}
 
         <Link
           href="#book"
@@ -44,6 +47,49 @@ export function FloatingNavbar() {
           Book Ride
         </Link>
       </div>
+
+      {/* Mobile Compact Bar */}
+      <div className="flex md:hidden items-center gap-2 text-xs font-bold text-[#0C2B4E]">
+        <Link
+          href="#book"
+          onClick={() => setMobileOpen(false)}
+          className="px-3.5 py-1.5 rounded-full bg-[#0C2B4E] hover:bg-[#1A3D64] text-white font-bold transition shadow-sm whitespace-nowrap"
+        >
+          Book Ride
+        </Link>
+        <button
+          type="button"
+          onClick={() => setMobileOpen((prev) => !prev)}
+          aria-expanded={mobileOpen}
+          aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+          className="w-8 h-8 rounded-full bg-[#0C2B4E]/5 hover:bg-[#0C2B4E]/10 text-[#0C2B4E] flex items-center justify-center transition"
+        >
+          {mobileOpen ? <X className="w-4 h-4" /> : <Menu className="w-4 h-4" />}
+        </button>
+      </div>
+
+      {/* Mobile Dropdown Drawer */}
+      {mobileOpen && (
+        <div className="md:hidden absolute right-0 top-full mt-2 w-48 rounded-2xl bg-white/95 backdrop-blur-xl border border-[#1A3D64]/15 shadow-2xl p-2 flex flex-col gap-1 text-xs font-bold text-[#0C2B4E]">
+          {NAV_LINKS.map((item) => (
+            <Link
+              key={item.href}
+              href={item.href}
+              onClick={() => setMobileOpen(false)}
+              className="px-3.5 py-2.5 rounded-xl hover:bg-[#0C2B4E]/5 hover:text-[#1D546C] transition"
+            >
+              {item.label}
+            </Link>
+          ))}
+          <Link
+            href="#book"
+            onClick={() => setMobileOpen(false)}
+            className="mt-1 px-3.5 py-2.5 rounded-xl bg-[#0C2B4E] text-white text-center hover:bg-[#1A3D64] transition"
+          >
+            Book Ride
+          </Link>
+        </div>
+      )}
     </nav>
   );
 }
