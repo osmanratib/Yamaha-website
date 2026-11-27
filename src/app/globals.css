@@ -1,0 +1,126 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: "BBH Bogle";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("/bbh-bogle.woff2") format("woff2"),
+       url("https://fonts.gstatic.com/s/bbhbogle/v1/GFDoWA58rVDJf-fOV9A7rJJd.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Albert Sans";
+  font-style: normal;
+  font-weight: 400 900;
+  font-display: swap;
+  src: url("https://fonts.gstatic.com/s/albertsans/v4/i7dOIFdwYjGaAMFtZd_QA1ZbYFc.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Inter";
+  font-style: normal;
+  font-weight: 100 900;
+  font-display: swap;
+  src: url("/inter.woff2") format("woff2"),
+       url("https://fonts.gstatic.com/s/inter/v13/UcCO3FwrK3iLTeHuS_fvQtMwCp50KnMw2boKoduKmMEVuLyfAZ9hiJ-Ek-_EeA.woff2") format("woff2");
+}
+
+:root {
+  --yamaha-navy-deep: #0C2B4E;
+  --yamaha-blue-mid: #1A3D64;
+  --yamaha-teal-accent: #1D546C;
+  --yamaha-bg-white: #ffffff;
+  --font-display: "BBH Bogle", "Albert Sans", Arial, sans-serif;
+  --font-body: "Inter", "Albert Sans", Arial, sans-serif;
+  --font-sans: "Albert Sans", Arial, sans-serif;
+}
+
+@layer base {
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    font-family: var(--font-body);
+    -webkit-font-smoothing: antialiased;
+    text-size-adjust: 100%;
+    background-color: #ffffff;
+    color: #0C2B4E;
+  }
+
+  button {
+    font-family: inherit;
+    color: inherit;
+    background: none;
+    border: none;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  svg {
+    display: block;
+  }
+
+  /* Apply Inter to all small/body text */
+  p, span, label, li, td, th, input, select, textarea, small {
+    font-family: var(--font-body);
+  }
+}
+
+.font-bogle {
+  font-family: "BBH Bogle", var(--font-sans);
+}
+
+.font-racing {
+  font-family: "BBH Bogle", system-ui, sans-serif;
+  letter-spacing: 0.16em;
+}
+
+.font-inter {
+  font-family: var(--font-body);
+}
+
+/* Custom Utilities for Hero & Yamaha Theme */
+.focus-ring:focus-visible {
+  outline: 2px solid white;
+  outline-offset: 3px;
+}
+
+.focus-ring-ink:focus-visible {
+  outline: 2px solid #0C2B4E;
+  outline-offset: 3px;
+}
+
+/* GSAP ScrollTrigger reveal animations */
+.gsap-fade-up {
+  opacity: 0;
+  transform: translateY(40px);
+}
+
+.gsap-fade-left {
+  opacity: 0;
+  transform: translateX(-40px);
+}
+
+.gsap-fade-right {
+  opacity: 0;
+  transform: translateX(40px);
+}
+
+.gsap-scale-in {
+  opacity: 0;
+  transform: scale(0.92);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .gsap-fade-up,
+  .gsap-fade-left,
+  .gsap-fade-right,
+  .gsap-scale-in {
+    opacity: 1;
+    transform: none;
+  }
+}
